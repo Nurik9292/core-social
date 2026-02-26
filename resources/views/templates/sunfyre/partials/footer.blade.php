@@ -48,6 +48,10 @@
     <div class="socket-area">
         <div class="container">
             <div class="socket-area__wrapper">
+                <div class="social-disclaimer d-flex align-items-center flex-wrap gap-3">
+                    <span class="age-badge">18+</span>
+                    <p class="disclaimer-text mb-0">@lang('Только для лиц старше 18 лет. Это социальное казино без ставок на реальные деньги.')</p>
+                </div>
                 <p class="socket-area__text"> &copy; @lang('Copyright') @php echo date('Y') @endphp
                     <a href="{{ route('home') }}" class="text--base">{{ gs('site_name') }}</a>. @lang('All rights reserved').</p>
                 <ul class="social-list">
@@ -70,6 +74,31 @@
         </div>
     </div>
 </footer>
+@push('style')
+    <style>
+        .age-badge {
+            font-size: clamp(2rem, 3.5vw, 3rem);
+            font-weight: 800;
+            line-height: 1;
+            color: #fff;
+            border: 2px solid #f7c84f;
+            background: linear-gradient(135deg, rgba(247, 200, 79, 0.35), rgba(247, 200, 79, 0.1));
+            border-radius: 12px;
+            padding: 8px 14px;
+            box-shadow: 0 0 20px rgba(247, 200, 79, 0.3);
+        }
+
+        .social-disclaimer {
+            max-width: 560px;
+        }
+
+        .disclaimer-text {
+            color: #d4d8ef;
+            font-size: 0.95rem;
+        }
+    </style>
+@endpush
+
 @push('script')
     <script>
         (function($) {
