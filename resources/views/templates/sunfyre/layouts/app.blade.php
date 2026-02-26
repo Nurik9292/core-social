@@ -40,6 +40,63 @@
         h6 {
             font-family: 'Noto Sans', sans-serif !important;
         }
+
+
+        .age-modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(3, 7, 20, 0.85);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            z-index: 99999;
+        }
+
+        .age-modal.d-none {
+            display: none !important;
+        }
+
+        .age-modal__card {
+            width: min(100%, 560px);
+            background: #11172a;
+            border: 2px solid #f7c84f;
+            border-radius: 16px;
+            padding: 28px 24px;
+            text-align: center;
+            color: #fff;
+            box-shadow: 0 24px 48px rgba(0, 0, 0, 0.4);
+        }
+
+        .age-modal__title {
+            font-size: clamp(1.8rem, 3vw, 2.6rem);
+            font-weight: 800;
+            margin-bottom: 12px;
+        }
+
+        .age-modal__text {
+            color: #d8ddf8;
+            margin-bottom: 22px;
+        }
+
+        .age-modal__actions {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .age-modal__btn {
+            border: 0;
+            min-width: 180px;
+        }
+
+        .age-modal__btn--decline {
+            background: #2a314d;
+            color: #fff;
+        }
+
     </style>
     @stack('style-lib')
     <link rel="manifest" href="{{ route('pwa.configuration') }}">
@@ -81,6 +138,18 @@
                     <h2 class="result-text">@lang('The result is') <span class="data-result"></span></h2>
                     <h5></h5>
                 </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="age-modal d-none" id="ageDisclaimerModal">
+        <div class="age-modal__card">
+            <h2 class="age-modal__title">⚠️ 18+ ⚠️</h2>
+            <p class="age-modal__text">Это социальное казино, предназначенное только для пользователей старше 18 лет. Игра не предполагает ставок на реальные деньги.</p>
+            <p class="age-modal__text">Подтвердите, что вам исполнилось 18 лет и вы понимаете условия использования.</p>
+            <div class="age-modal__actions">
+                <button type="button" class="btn btn--base age-modal__btn" id="acceptAgeDisclaimer">Мне есть 18 лет</button>
+                <button type="button" class="btn age-modal__btn age-modal__btn--decline" id="declineAgeDisclaimer">Мне нет 18 лет</button>
             </div>
         </div>
     </div>
@@ -140,6 +209,24 @@
             setTimeout(function() {
                 $('.cookies-card').removeClass('hide')
             }, 2000);
+
+            const ageDisclaimerKey = 'social_casino_age_disclaimer_at';
+            const weekInMs = 7 * 24 * 60 * 60 * 1000;
+            const now = Date.now();
+            const acceptedAt = parseInt(localStorage.getItem(ageDisclaimerKey) || '0', 10);
+
+            if (!acceptedAt || now - acceptedAt >= weekInMs) {
+                $('#ageDisclaimerModal').removeClass('d-none');
+            }
+
+            $('#acceptAgeDisclaimer').on('click', function() {
+                localStorage.setItem(ageDisclaimerKey, Date.now().toString());
+                $('#ageDisclaimerModal').addClass('d-none');
+            });
+
+            $('#declineAgeDisclaimer').on('click', function() {
+                window.location.href = 'https://google.com';
+            });
 
             var inputElements = $('[type=text],select,textarea');
             $.each(inputElements, function(index, element) {
